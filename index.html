@@ -1371,6 +1371,30 @@ mark.sc-g-sensitive{background:var(--verify-bg)}mark.sc-g-sensitive .sc-lbl,.sc-
 .scan-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.scan-wrap{transition:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== Calmer working screens: frosted bars, rounder controls, softer lift, quieter decoration ===== */
+/* 1. Frosted header and sticky jump bars: content stays faintly visible as it scrolls under them */
+header.top{background:color-mix(in srgb,var(--header) 94%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.rs .rule-jump{background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+@media (prefers-reduced-transparency:reduce){header.top{background:var(--header)}.rs .rule-jump{background:var(--paper)}}
+/* 2. Rounder buttons and answer choices: clearer click and tap targets */
+.btn{border-radius:999px}
+.opt,.fd-opt{border-radius:12px}
+.opt:hover,.fd-opt:hover{border-color:var(--ink-2)}
+/* 3. Softer, deeper card shadows: keep the framed edge, add lift */
+:root{--lift:0 1px 2px rgba(35,56,59,.06),0 10px 28px -12px rgba(35,56,59,.22)}
+.card,.motion,.verdict,.feature{box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--line),var(--lift)}
+.rule-card,.cite-item,.mb-card,.hw-card,.rs-start-card,.finder,.report,.or-grid-wrap,details.ab-qsec,.ab-facts div{box-shadow:var(--lift)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lift:0 1px 2px rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{--lift:0 1px 2px rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.55)}
+/* 4. Decoration stays on the home page: no ornaments on the working screens */
+#v-advisor .band::before,#v-compare .band::before,#v-citations .band::before,#v-redaction .band::before{display:none}
+/* 5. "Your last report": a plain card with a copper top edge instead of the arched frame */
+.arch-frame{background:transparent!important;padding:0!important;-webkit-mask:none!important;mask:none!important}
+.arch-frame .sample-report{-webkit-mask:none!important;mask:none!important;border:1px solid var(--line)!important;border-top:4px solid var(--copper)!important;border-radius:14px!important;padding-top:0!important;box-shadow:var(--lift)!important}
+.arch-frame .sample-report::before{display:none}
+.arch-frame .sr-head{border-top:0}
+/* 6. Orange and red kept for warnings: section labels move to the calm teal */
+.eyebrow{color:var(--accent)}
 </style>
 
 <header class="top">
