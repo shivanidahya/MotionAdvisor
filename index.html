@@ -1395,6 +1395,53 @@ header.top{background:color-mix(in srgb,var(--header) 94%,transparent);-webkit-b
 .arch-frame .sr-head{border-top:0}
 /* 6. Orange and red kept for warnings: section labels move to the calm teal */
 .eyebrow{color:var(--accent)}
+/* ---- Ask Motion Advisor (private help chat) ---- */
+.ask{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.ask-fab{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--f-ui);color:var(--paper);background:var(--header);border:0;border-radius:999px;padding:.75em 1.15em .75em .95em;cursor:pointer;box-shadow:0 8px 24px -6px rgba(0,0,0,.35)}
+.ask-fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ask-fab:hover{filter:brightness(1.08)}
+.ask-fab:focus-visible,.ask-x:focus-visible,.ask-chip:focus-visible,.ask-act:focus-visible,.ask-log:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ask.on .ask-fab{display:none}
+.ask-panel{width:min(400px,calc(100vw - 36px));height:min(600px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -18px rgba(0,0,0,.45)}
+.ask-panel[hidden]{display:none}
+.ask-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:14px 14px 12px 18px;background:var(--header);color:var(--paper)}
+.ask-head h2{font-size:1.15rem;margin:0;color:inherit}
+.ask-head p{font-size:.78rem;margin:3px 0 0;opacity:.85;line-height:1.35}
+.ask-head-b{display:flex;gap:4px;flex:none}
+.ask-x{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer}
+.ask-x:hover{background:rgba(255,255,255,.14)}
+.ask-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.ask-msg{max-width:92%;font-size:.92rem;line-height:1.5;padding:10px 13px;border-radius:14px}
+.ask-msg p{margin:0 0 8px}.ask-msg p:last-child{margin-bottom:0}
+.ask-msg ul,.ask-msg ol{margin:0 0 8px;padding-left:1.2em;display:grid;gap:3px}
+.ask-msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.ask-msg.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
+.ask-sub{font-size:.8rem;color:var(--muted)}
+.ask-risk{font-size:.86rem;padding-left:10px;border-left:3px solid var(--warn)}
+.ask-formula{font-family:var(--f-mono);font-size:.78rem;background:var(--sunk);padding:6px 8px;border-radius:6px}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ask-chip{font:inherit;font-size:.84rem;text-align:left;line-height:1.3;padding:.45em .85em;border-radius:999px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);cursor:pointer}
+.ask-chip:hover:not(:disabled){background:var(--sunk)}
+.ask-chip.ghost{border-style:dashed;border-color:var(--line);color:var(--ink-2)}
+.ask-chip:disabled,.ask-act:disabled{opacity:.55;cursor:default}
+.ask-act{font:inherit;font-size:.86rem;font-weight:600;color:var(--ink);background:none;border:0;padding:2px 0;margin-right:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ask-act::after{content:" →"}
+.ask-act.ext::after{content:none}
+.ask-mlist{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}.ask-mlist .ask-chip{font-size:.8rem;padding:.35em .7em}
+.ask-flash{box-shadow:0 0 0 3px var(--accent)!important;border-radius:999px}
+@media (prefers-reduced-motion:no-preference){.ask-flash{animation:askPulse 1.2s ease-in-out 2}}
+@keyframes askPulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 35%,transparent)}}
+.ask-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.ask-form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:.6em .9em;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink)}
+.ask-form input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+@media (max-width:600px){
+  .ask{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .ask.on{left:0;right:0;bottom:0}
+  .ask-panel{width:100vw;height:min(85vh,calc(100vh - 60px));border-radius:18px 18px 0 0;border-bottom:0}
+  .ask-fab span{display:none}.ask-fab{padding:.8em}
+}
+@media print{.ask{display:none}}
 </style>
 
 <header class="top">
@@ -1755,6 +1802,7 @@ header.top{background:color-mix(in srgb,var(--header) 94%,transparent);-webkit-b
             <tr><th scope="row"><a href="#redaction">Redaction Game</a></th><td>Three practice rounds on what must be removed from a court filing or an AI prompt, scored on hits, misses and over-redaction.</td></tr>
             <tr><th scope="row"><a href="#motions">Motions 101</a></th><td>What a motion is, a library of 20 common motions, a two-question finder for the right motion, and the life of a motion from draft to ruling.</td></tr>
             <tr><th scope="row"><a href="#rules">Rules &amp; Sources</a></th><td>Every rule, opinion, case and resource the site relies on, with what it requires, where the site uses it and a link to the text. Searchable and filterable by tool.</td></tr>
+            <tr><th scope="row">Ask Motion Advisor</th><td>A help chat on every page (the Ask button, bottom right). It answers questions about the tool, the user’s own result, the rules and the motions by matching them to the site’s own content, and offers “Did you mean…?” choices when it isn’t sure. It is not AI, and nothing typed in it leaves the browser.</td></tr>
             <tr><th scope="row"><a href="#method">How this works</a></th><td>A one-minute visual summary of the scoring for users. This About page is the full reference.</td></tr>
           </tbody></table></div>
         </section>
@@ -1880,7 +1928,7 @@ header.top{background:color-mix(in srgb,var(--header) 94%,transparent);-webkit-b
           <ul class="ab-list">
             <li><b>No accounts, no server-side data.</b> Nothing a user enters is sent anywhere. There are no free-text fields that ask for client details.</li>
             <li><b>Saved in the browser only:</b> the latest result (local storage; the user can clear it from the home page or by starting over). When the user opens a PDF from inside the assessment, their answers are kept briefly so they return to the same question; that copy is removed when they come back, or after six hours. Small display preferences, such as the open results tab, use session storage.</li>
-            <li><b>Never saved:</b> drafts pasted into the scanner or Citation Toolkit, and names typed into the scanner.</li>
+            <li><b>Never saved:</b> drafts pasted into the scanner or Citation Toolkit, names typed into the scanner, and questions typed into Ask Motion Advisor (the chat clears when the page reloads).</li>
             <li><b>Outside code:</b> the browser downloads open-source libraries for PDFs, spreadsheets and documents (jsPDF, ExcelJS, JSZip, Mammoth, PDF.js) and fonts from Google Fonts. No user data is sent with those requests.</li>
           </ul>
         </section>
@@ -1922,6 +1970,17 @@ header.top{background:color-mix(in srgb,var(--header) 94%,transparent);-webkit-b
   </div>
 </section>
 </main>
+<div class="ask" id="ask">
+  <section class="ask-panel" id="ask-panel" role="dialog" aria-modal="false" aria-labelledby="ask-h" hidden>
+    <header class="ask-head">
+      <div><h2 id="ask-h">Ask Motion Advisor</h2><p>Answers come from this site. Nothing you type leaves your browser or is saved.</p></div>
+      <div class="ask-head-b"><button type="button" class="ask-x" id="ask-reset" aria-label="Start a new conversation" title="New conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button><button type="button" class="ask-x" id="ask-close" aria-label="Close Ask Motion Advisor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    </header>
+    <div class="ask-log" id="ask-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+    <form class="ask-form" id="ask-form"><label class="sr-only" for="ask-in">Your question</label><input id="ask-in" type="text" autocomplete="off" maxlength="200" placeholder="Ask a question"><button type="submit" class="btn primary sm">Ask</button></form>
+  </section>
+  <button type="button" class="ask-fab" id="ask-open" aria-expanded="false" aria-controls="ask-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Ask</span></button>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -2450,7 +2509,7 @@ function resultHTML(r){
     <p class="res-next"><b>Next step:</b> ${esc(next)}</p>
     ${first?`<p class="res-fix"><span class="fix-ic" aria-hidden="true">!</span><span><b>Fix this first:</b> ${esc(fix?fix.short:stops[0])}${stops.length>1?` <button type="button" class="link-btn" id="res-more-stops">+${stops.length-1} more</button>`:""}</span></p>`:""}
   </section>
-  <div class="res-actions no-print"><button class="btn primary" id="adv-pdf">Download PDF</button><button class="btn quiet" id="adv-edit">Edit answers</button><button class="btn quiet" id="adv-restart" data-start-assessment>Start over</button></div>
+  <div class="res-actions no-print"><button class="btn primary" id="adv-pdf">Download PDF</button><button class="btn quiet" id="adv-edit">Review answers</button><button class="btn quiet" id="adv-restart" data-start-assessment>Start over</button></div>
   <div class="res-tabs" role="tablist" aria-label="Result details">${tabBtn("summary","Summary")}${tabBtn("plan","Your plan")}${tabBtn("sources","Sources")}</div>
   <div class="res-panel" role="tabpanel" id="rp-summary" aria-labelledby="rt-summary" tabindex="0" ${tab==="summary"?"":"hidden"}>
     ${stops.length?`<div class="res-block"><h3 id="res-stops-h" tabindex="-1">Automatic stops</h3><ul class="stop-list">${stops.map(o=>`<li><span class="fix-ic" aria-hidden="true">!</span>${esc(o)}</li>`).join("")}</ul></div>`:""}
@@ -3682,7 +3741,181 @@ $("#m-basics").addEventListener("click",e=>{const a=e.target.closest("[data-rule
 renderRules();
 $("#m-grid").addEventListener("click",e=>{const b=e.target.closest("[data-assess]");if(b)assessMotion(MOTIONS[+b.dataset.assess].n,b)});
 const RESUMED=resumeFromViewer();
-renderAdvisor(); renderLastReport(); initStartAssessment(); initWarn(); initOR(); renderMethod(); initCites(); renderGame(); renderMotions(); initFinder(); renderAbout(); initSearch(); route(); initRuleLinks(); if(RESUMED!==null)setTimeout(()=>focusResumed(RESUMED),60);
+/* ======================================================
+   ASK MOTION ADVISOR: a private help chat. No AI: each question is matched against the
+   site's own content (FAQ, rules, motions, the assessment's explanations and the user's
+   latest result). Nothing typed is sent anywhere or saved; the chat clears on reload.
+   ====================================================== */
+const ASK_STOP=new Set("a an the is are was were be been being do does did doing i im me my mine we our you your yours it its of to in on at for with and or but if so what whats how hows why when where which who whom can could should would will shall this that these those about mean means meaning please there here any some get got have has had need want know just like into from by as than then also more most very really much many one".split(" "));
+/* "tell" and "explain" carry meaning here ("tell my client"), so they are not stop words */
+const ASK_SYN={fake:"hallucination",fabricated:"hallucination",invented:"hallucination",hallucinate:"hallucination",hallucinated:"hallucination",hallucinations:"hallucination",
+  cite:"citation",cites:"citation",cited:"citation",citations:"citation",citing:"citation",authority:"citation",authorities:"citation",
+  cases:"case",confidential:"confidentiality",secret:"confidentiality",private:"privacy",privately:"privacy",stored:"save",storing:"save",store:"save",saved:"save",saves:"save",
+  privileged:"privilege",scores:"score",index:"score",points:"score",grade:"score",rating:"score",ratings:"score",results:"result",report:"result",reports:"result",outcome:"result",
+  verdicts:"verdict",downloading:"download",exporting:"export",spreadsheet:"excel",xlsx:"excel",checkbox:"excel",checkboxes:"excel",
+  redact:"redaction",redacting:"redaction",redacted:"redaction",motions:"motion",rules:"rule",sanctions:"sanction",sanctioned:"sanction",penalty:"sanction",penalties:"sanction",
+  bill:"billing",billed:"billing",fee:"billing",fees:"billing",charge:"billing",invoice:"billing",clients:"client",judges:"judge",courts:"court",orders:"order",
+  weights:"weight",weighted:"weight",formula:"calculate",calculated:"calculate",calculation:"calculate",computed:"calculate",compute:"calculate",math:"calculate",
+  stops:"stop",improve:"fix",lower:"fix",reduce:"fix",change:"fix",better:"fix",chatgpt:"ai",gpt:"ai",copilot:"ai",llm:"ai",artificial:"ai",intelligence:"ai",
+  delete:"clear",erase:"clear",remove:"clear",wipe:"clear",disclose:"tell",disclosure:"tell",inform:"tell",informed:"tell",notify:"tell",
+  shepards:"citator",keycite:"citator",bcite:"citator",long:"time",minutes:"time",quick:"time",legit:"legal",advice:"advice",lawyer:"attorney",lawyers:"attorney",attorneys:"attorney"};
+function askStem(w){w=w.replace(/’/g,"'").replace(/'s$/,"");if(w in ASK_SYN)return ASK_SYN[w];if(w.length>5)w=w.replace(/(ings|ing|ed|es)$/,"");else if(w.length>4)w=w.replace(/s$/,"");return ASK_SYN[w]||w}
+function askToks(s){return String(s).toLowerCase().replace(/[^a-z0-9§.'’ ]+/g," ").replace(/\.(?=\s|$)/g," ").split(/\s+/).filter(w=>w&&!ASK_STOP.has(w)).map(askStem).filter(w=>w&&!ASK_STOP.has(w))}
+function askLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const askLink=(label,attrs)=>`<button type="button" class="ask-act" ${attrs}>${esc(label)}</button>`;
+const askExt=(label,url)=>`<a class="ask-act ext" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗<span class="sr-only"> (opens in a new tab)</span></a>`;
+let ASK_KB=null,ASK_IDF=null,ASK_VOCAB=null;
+function askBuildKB(){
+  const AS=CFG.assessment,Q=AS.sections.flatMap(s=>s.qs),qOf=id=>Q.find(q=>q.id===id)||{};
+  const bands=(()=>{let lo=0;return AS.verdicts.map(v=>{const t=`<b>${lo}–${v.max}</b>: ${esc(v.verdict)}`;lo=v.max+1;return t})})();
+  const heavy=AS.sections.filter(s=>s.weight>1).map(s=>`${s.title} (${s.weight}×)`).join(" and ");
+  const start=askLink("Start the assessment",'data-start-assessment');
+  const go=(h,l)=>askLink(l,`data-ask-go="${h}"`),rule=(id,l)=>askLink(l||"Open in Rules & Sources",`data-ask-rule="${id}"`);
+  const kb=[];const add=(id,q,keys,a,cat)=>kb.push({id,q,keys:keys||[],a,cat:cat||"Help"});
+  /* answers about the user's own latest result (kept only in this browser) */
+  const noResult=`<p>There’s no finished assessment saved in this browser yet, so I can’t explain a result.</p><p>${start}</p>`;
+  add("my-score","Explain my score",["my score","my result","my risk score","explain my result"],()=>{const r=loadLast();if(!r)return noResult;const a=ENG.assess(r.answers);
+    const hi=a.factors.filter(f=>f.level!=="Low");
+    return `<p>Your latest result is <b>${esc(a.verdict)}</b>, with a risk index of <b>${a.index} / 100</b>.</p>
+      ${a.overrides.length?`<p>${a.overrides.length===1?"An automatic stop applies, so":"Automatic stops apply, so"} the verdict is “Not recommended” whatever the score:</p><ul>${a.overrides.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:`<p>No automatic stop applies, so the verdict follows the score.</p>`}
+      ${hi.length?`<p>Sections rated above Low: ${hi.map(f=>`${esc(f.title)} (${esc(f.level)})`).join(", ")}.</p>`:`<p>Every section is rated Low.</p>`}
+      <p>${go("#advisor","Open my full result")}</p>`},"Your result");
+  add("fix-first","What should I fix first?",["fix first","lower my score","improve my score","what should i change","how do i get recommended","make it safer","next step"],()=>{const r=loadLast();if(!r)return noResult;const a=ENG.assess(r.answers),fx=AS.stopFix||{};
+    const items=a.stopIds.map(id=>fx[id]&&fx[id].fix).filter(Boolean);
+    const sec=a.factors.filter(f=>f.level!=="Low").sort((x,y)=>y.ratio-x.ratio).slice(0,3);
+    return `${items.length?`<p><b>Start with the automatic ${items.length===1?"stop":"stops"}.</b> ${items.length===1?"It overrides":"They override"} the score:</p><ol>${items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}
+      ${sec.length?`<p>${items.length?"Then your":"Your"} highest-risk ${sec.length===1?"section is":"sections are"}:</p><ul>${sec.map(f=>`<li><b>${esc(f.title)} (${esc(f.level)})</b>${f.notes&&f.notes[0]?`: ${esc(f.notes[0])}`:""}</li>`).join("")}</ul>`:(items.length?"":`<p>Every section is already Low. Keep following the “Before you file” plan.</p>`)}
+      <p>${go("#advisor","Open my plan")}</p>`},"Your result");
+  /* how the tool works */
+  add("what-is","What is Motion Advisor?",["about this site","what does this do","what is this","purpose","how does this work"],()=>`<p>Motion Advisor helps you decide whether it’s worth using AI to draft a motion. A short assessment calculates your risk and gives you a report with suggestions for using AI safely, plus the rules for your court.</p><p>${start} ${go("#method","How it works")}</p>`);
+  add("account","Do I need an account?",["account","sign up","log in","login","register","create an account"],()=>`<p>You don’t need an account. There’s nothing to sign up for.</p>`);
+  add("free","Is this free?",["free","cost","price","pay","have to pay","how much","charge for this","fee to use"],()=>`<p>Motion Advisor is free. You don’t pay anything to use it.</p><p class="ask-sub">The Westlaw and Lexis+ AI links in the Citation Toolkit use your firm’s own subscription.</p>`);
+  add("legal-advice","Is this legal advice?",["legal advice","can i rely on this","replace attorney","malpractice"],()=>`<p>Motion Advisor isn’t legal advice. It’s educational decision support. The result depends on your answers and never replaces your judgment, a supervisor’s review or final review by the signing attorney.</p>`);
+  add("privacy","Is my information private?",["privacy","where is my data","is my data sent","is anything sent","sent anywhere","does it save","confidential safe"],()=>`<p>Your information stays private. Everything runs in your browser. Nothing you enter, including drafts pasted into the scanner or Citation Toolkit and anything typed here, is sent to a server or an AI model.</p><p>Only your latest result is saved, in this browser, and you can clear it at any time.</p>`);
+  add("firm-see","Can my firm see my answers?",["firm see","employer see","boss see","anyone see my answers","who can see my answers","is it shared","monitor","tracked"],()=>`<p>Your firm can’t see your answers. Motion Advisor doesn’t share anything: there are no accounts, and nothing you enter leaves your browser.</p><p>Answers in progress are lost if you close or refresh the page. Your latest finished result is saved only in this browser, on this device, until you clear it.</p><p>${askLink("How do I delete my saved result?",'data-ask-pick="clear"')}</p>`);
+  add("change-answers","How do I change my answers?",["change my answers","change answer","edit answers","edit my answers","review answers","go back","update my answers","fix an answer"],()=>{
+    const onResult=adv.step===STEP_RESULT,inProgress=adv.step>=0&&adv.step<STEP_RESULT,r=loadLast();
+    if(onResult||r)return `<p>Under your result, choose <b>Review answers</b>. It opens the review page, where every section has an <b>Edit</b> link. Change what you need, then see your updated result.</p><p>${askLink("Take me to Review answers",'data-ask-review')}</p>`;
+    if(inProgress)return `<p>Use <b>Back</b> to return to an earlier section. When you finish the last section, the review page shows every answer with an <b>Edit</b> link for each section.</p><p>${go("#advisor","Back to my assessment")}</p>`;
+    return `<p>There’s no assessment in progress or saved in this browser yet. Once you finish one, choose <b>Review answers</b> under your result to change any answer.</p><p>${start}</p>`});
+  add("clear","How do I delete my saved result?",["clear my result","delete my report","delete my results","remove saved","reset"],()=>`<p>On the home page, the “Your last report” card has a button to clear it. Starting a new assessment also asks whether to replace it.</p><p>${go("#home","Go to the home page")}</p>`);
+  add("no-ai","Does Motion Advisor use AI?",["ai model","chatbot","is this ai","does it use chatgpt","is this chat ai","without ai","run ai","use ai","powered by ai"],()=>`<p>No AI model runs in Motion Advisor, so the same answers always give the same result. This help chat isn’t AI either: it matches your question to the site’s own content.</p>`);
+  add("calc","How is the risk score calculated?",["risk score","how scored","calculate","formula","points","weight"],()=>`<p>Each answer adds risk points. Each section’s points are weighted, and the total becomes a score from 0 to 100. Lower is safer.</p><p class="ask-formula">Risk index = Σ (section points × weight) ÷ Σ (section maximum × weight) × 100</p><p>${esc(heavy)} count extra because mistakes there cause the most harm.</p><p>${go("#method","How it works")} ${go("#about","Full formulas (About)")}</p>`);
+  add("verdicts","What do the verdicts mean?",["verdict","verdicts mean","what does not recommended mean","thresholds","use with limits","recommended with safeguards","score range"],()=>`<p>The score sets the verdict:</p><ul>${bands.map(b=>`<li>${b}</li>`).join("")}</ul><p>Some answers force “Not recommended” regardless of the score (automatic stops).</p>`);
+  add("still-use","Can I still use AI if I got “Not recommended”?",["still use ai","use ai anyway","ignore the result","not recommended can i use ai","can i still use"],()=>`<p>The verdict is guidance, not a ban: the decision stays yours. “Not recommended” means the way you described using AI carries high risk, or an automatic stop applies.</p><p>To use AI more safely, fix the automatic stops and the highest-risk sections first, then check Compare Your Options: it shows which ways of using AI are still open for your answers. If none are, drafting without AI is the safest path.</p><p>${askLink("What should I fix first?",'data-ask-pick="fix-first"')} ${go("#compare","Compare Your Options")}</p>`);
+  add("stops","What are automatic stops?",["automatic stop","override","always not recommended","deal breaker"],()=>`<p>These answers always mean “Not recommended”, whatever the score:</p><ul>${AS.stops.map(s=>`<li>${esc(s.text)}</li>`).join("")}</ul>`);
+  add("weights","Why do Confidentiality and Verification count more?",["weight","count extra","1.5"],()=>`<p>${esc(heavy)} are weighted more heavily because mistakes there cause the most harm: disclosing client information, or filing unverified citations.</p>`);
+  add("questions","What does the assessment ask?",["questions","sections","assessment cover","what will it ask"],()=>`<p>${AS.sections.reduce((n,s)=>n+s.qs.length,0)} multiple-choice questions in ${AS.sections.length} sections: ${AS.sections.map(s=>esc(s.title)).join(", ")}. Each one explains why it’s asked, and you review every answer before seeing your result.</p><p>${start}</p>`);
+  add("time","How long does the assessment take?",["time","how long","minutes"],()=>`<p>About four minutes. It’s ${AS.sections.reduce((n,s)=>n+s.qs.length,0)} multiple-choice questions, one section per screen.</p><p>${start}</p>`);
+  add("start","How do I start the assessment?",["start","how do i start","get started","begin","take the assessment","advisor"],()=>`<p>${start}</p>`);
+  add("pdf","How do I download my report?",["download","pdf","print","save report"],()=>`<p>On your result page, choose <b>Download PDF</b>. The PDF is made in your browser.</p><p>${go("#advisor","Open my result")}</p>`);
+  add("compare","What is Compare Your Options?",["compare","options","alternatives","other ways"],()=>`<p>After your result, Compare Your Options rates four ways of using AI side by side from the same answers and suggests the safest useful one. Sliders let you preview different priorities without changing your result.</p><p>${go("#compare","Open Compare Your Options")}</p>`);
+  add("sources","Where do the rules come from?",["sources","legal sources","authority","where does this come from"],()=>`<p>Every question and warning traces to a rule, ethics opinion, case or court resource listed on Rules & Sources, with what it requires and a link to the text.</p><p>${go("#rules","Open Rules & Sources")}</p>`);
+  add("who","Who built Motion Advisor?",["who made","author","creator","built by","class project"],()=>`<p>Motion Advisor was developed by Shivani Dahya at Suffolk Law School for Decision Making and Choice Management.</p><p>${go("#about","About Motion Advisor")}</p>`);
+  /* topics */
+  add("hallucination","What is an AI hallucination?",["hallucination","ai makes up cases","made up citation","invented case"],()=>`<p>A hallucination is when an AI tool produces something that looks real but isn’t, such as a case that doesn’t exist, a wrong citation or a quotation the court never wrote. Courts have sanctioned lawyers who filed them.</p><p>${rule("ncsc-hallucinations","NCSC guide to AI hallucinations")} ${rule("mata","Mata v. Avianca")}</p>`,"Topic");
+  add("sanctions","What sanctions have courts imposed for AI mistakes?",["sanction ai","fake citation sanction","file a fake case","filed a fake case","what happens if i file","lawyer sanctioned","penalty for ai","what happens if ai makes mistake","punished","consequences"],()=>{const cs=RULES.filter(r=>r.g==="cases").slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    return `<p>Courts and bar authorities have sanctioned or disciplined lawyers who filed AI-generated errors they didn’t check:</p><ul>${cs.map(r=>`<li><b>${esc(r.short)}</b>${r.when?` (${esc(r.when)})`:""}: ${esc(r.risk?r.risk[1]:"")} ${askLink("Read",`data-ask-rule="${r.id}"`)}</li>`).join("")}</ul>`},"Topic");
+  add("which-tool","Which AI tool should I use?",["which ai tool","what ai tool","best ai tool","recommend ai tool","which tool","legal ai tool","chatgpt or","enterprise ai"],()=>{const q=qOf("tool");return `<p>Motion Advisor doesn’t recommend specific products. What matters is how a tool handles your data and where its answers come from.</p><p>${esc(q.why||"")}</p><p>The assessment scores this in the Confidentiality section, and Compare Your Options shows how the type of tool changes your risk.</p><p>${start} ${go("#compare","Compare Your Options")}</p>`},"Topic");
+  add("accuracy","Is the score accurate?",["accurate","accuracy","how accurate","reliable","trust the score","is the score right","score valid"],()=>`<p>The score follows fixed criteria, explained on How it works: the points for each answer, the weight of each section and the automatic stops, all drawn from the rules and opinions behind each question. The same answers always give the same score.</p><p>The numbers are judgment calls, not measured data, and are marked for review by a practicing attorney. To tailor it to what your firm prioritizes, Compare Your Options lets you change the weight of each section and preview how your result would change. Your official score keeps the standard weights.</p><p>${go("#method","How it works")} ${go("#compare","Compare Your Options")}</p>`);
+  add("client-info-ai","Can I put client information into ChatGPT?",["client information chatgpt","client information into ai","confidential information ai","put client data","paste client","privileged information ai","upload client documents"],()=>`<p>Be very careful. Putting confidential client information into an AI tool can be a disclosure. ${esc(qOf("clientInfo").why||"")}</p><p>${esc(qOf("tool").why||"")}</p><p>Before entering anything about a client, remove or anonymize identifying details, use a tool under a firm contract that doesn’t keep or train on your inputs, and get informed consent where it’s required. Answering “consumer tool” together with client information is an automatic stop in the assessment.</p><p>${rule("rpc-1-6","Rule 1.6: Confidentiality")} ${rule("aba-512","ABA Formal Opinion 512")}</p>`,"Topic");
+  add("supervise","Do I need to supervise associates using AI?",["supervise","supervision","associates using ai","staff using ai","paralegal ai","junior lawyers ai","delegate"],()=>`<p>Supervising lawyers are responsible for AI-assisted work by associates and staff. ${esc(qOf("finalReview").why||"")} The safest practice is to review everything AI helped produce, and check every citation, before anything is filed, even when an associate or staff member drafted it.</p><p>${rule("rpc-5-1","Rules 5.1 & 5.3: Supervision")} ${rule("marullo","Matter of Marullo")}</p>`,"Topic");
+  add("what-redact","What should I redact?",["redact","what to redact","what should i redact","remove before filing","sensitive information","personal identifiers","redact from filing"],()=>`<p>Before filing a document, or pasting it into an AI tool, remove:</p><ul><li><b>Personal identifiers:</b> Social Security and tax ID numbers, dates of birth, government ID numbers, and minors’ names. Home addresses, personal emails and phone numbers are often redacted too, especially for non-parties.</li><li><b>Financial identifiers:</b> bank, credit card and loan account numbers.</li><li><b>Medical and health information.</b></li><li><b>Trade secrets and confidential business information.</b></li><li><b>Confidential client information</b> that isn’t needed for the filing.</li></ul><p>Court rules set the minimum for filings: Fed. R. Civ. P. 5.2 in federal court and SJC Rule 1:24 in Massachusetts courts.</p><p>${rule("frcp-5-2","Fed. R. Civ. P. 5.2")} ${rule("sjc-1-24","SJC Rule 1:24")} ${go("#redaction","Practice in the Redaction Game")}</p><p>${askExt("Full suggested list","https://www.redactifyai.com/answers/what-information-should-be-redacted-from-legal-documents/")}<br><span class="ask-sub">A guide published by RedactifyAI, a company that sells a redaction tool.</span></p>`,"Topic");
+  add("respond-motion","How long do I have to respond to a motion?",["respond to a motion","response deadline","opposition deadline","how long to respond","deadline to respond","time to oppose","oppose a motion"],()=>`<p>Which motion are you responding to? Pick one and I’ll open its card in the motion library.</p><div class="ask-mlist">${MOTIONS.map((m,i)=>`<button type="button" class="ask-chip" data-ask-mcard="${i}">${esc(m.n.replace(/^Motion (to|for) /,"").replace(/^./,c=>c.toUpperCase()))}</button>`).join("")}</div><p class="ask-sub">You can also type the motion’s name.</p>`,"Motions");
+  add("citator","What is a citator?",["citator","good law","shepardize","still valid","overruled"],()=>`<p>A citator, such as KeyCite on Westlaw or Shepard’s on Lexis, shows whether a case is still good law: whether it has been reversed, overruled or questioned by later decisions. Checking every authority with one is part of the assessment’s Verification section.</p>`,"Topic");
+  add("consent","What is informed consent?",["informed consent","client agrees","consent"],()=>`<p>${esc((qOf("informed").follow&&Object.values(qOf("informed").follow).flat().find(f=>f.term)||{term:{def:"The client says yes to your plan after you’ve explained the risks and the other reasonable options."}}).term.def)}</p><p>${rule("rpc-1-0","Rule 1.0(e)")}</p>`,"Topic");
+  add("tell-client","Do I have to tell my client I’m using AI?",["tell my client","tell client","disclose ai","client know","client communication","inform client"],()=>`<p>${esc(qOf("informed").why||"")}</p><p>${rule("aba-disclose-ai","When to disclose AI use")} ${rule("rpc-1-4","Rule 1.4")}</p>`,"Topic");
+  add("billing","Can I bill for time AI saved?",["billing","bill hours","charge client","fees"],()=>`<p>${esc(qOf("billing").why||"")}</p><p>${rule("rpc-1-5","Rule 1.5")}</p>`,"Topic");
+  add("judges","Do judges have rules about AI?",["standing order","judge rules","court ai policy","disclose to court","certify ai"],()=>`<p>${esc(qOf("standing").why||"")}</p><p>${rule("standing-orders","Standing orders")} ${rule("law360-tracker","Court AI trackers")}</p>`,"Topic");
+  add("which-motion","Find out which motion I’m filing",["which motion","which motion should i file","what motion should i file","not sure what to file","motion finder"],()=>`<p>The motion finder asks two quick questions about your case and suggests a motion from the library.</p><p>${askLink("Open the motion finder",'data-ask-finder')}</p>`,"Topic");
+  add("motions-help","Help with motions",["help with motions","about motions","motion help","motions 101"],()=>`<p>Happy to help with motions. Would you like to:</p><div class="ask-chips"><button type="button" class="ask-chip" data-ask-pick="what-motion">Learn more about motions</button><button type="button" class="ask-chip" data-ask-pick="which-motion">Find out which motion I’m filing</button></div>`,"Topic");
+  add("what-motion","Learn more about motions",["motion definition","what is a motion","define motion","learn about motions"],()=>`<p>A motion is a formal request asking a judge to make a specific ruling or order, usually between the complaint and the final judgment. It’s signed under Rule 11, so every fact and citation in it is the signing attorney’s responsibility.</p><p>Motions 101 covers what goes into a motion, how it’s decided, the two kinds (dispositive and non-dispositive), filing in Massachusetts, and a library of 20 common motions.</p><p class="ask-sub">You can also ask me about a specific one, for example “What is a motion to compel?”</p><p>${go("#motions","Open Motions 101")} ${askLink("Browse the motion library",'data-ask-library')}</p>`,"Topic");
+  /* tools */
+  add("cite-tool","How does the Citation Toolkit work?",["citation toolkit","check citations","extract citations","verify citations"],()=>`<p>Paste or upload a draft. The toolkit lists every case, statute, regulation and rule citation, with links to look each one up, and a checklist of four checks per case: pulled and read, pincite supports, quote matches, and still good law. It runs in your browser and can’t confirm that a case exists.</p><p>${go("#citations","Open the Citation Toolkit")}</p>`,"Tools");
+  add("cite-export","How do I export citations to Excel or Google Sheets?",["export","excel","google sheets","csv","spreadsheet"],()=>`<p>After running the toolkit, use the export buttons: Excel (with clickable checkboxes in Microsoft 365), Google Sheets (copies rows to paste in), CSV or PDF.</p><p>${go("#citations","Open the Citation Toolkit")}</p>`,"Tools");
+  add("cite-miss","Why didn’t the toolkit find a citation?",["missed citation","didnt find","not detected","citation missing"],()=>`<p>The toolkit finds citations by pattern, so unusual formats can slip through, for example statutes cited without “§”. Skim the highlighted draft for anything not highlighted, and check those by hand.</p>`,"Tools");
+  add("redaction","What is the Redaction Game?",["redaction game","practice redaction","redaction practice"],()=>`<p>Three practice rounds on what to remove from a court filing or an AI prompt. Each round scores 10 points per item correctly redacted, minus 5 per item missed and 3 per item over-redacted.</p><p>${go("#redaction","Play the Redaction Game")}</p>`,"Tools");
+  /* the results-page FAQ */
+  (typeof FAQ!=="undefined"?FAQ:[]).forEach(([q,a],i)=>add("faq-"+i,q,[],()=>`<p>${esc(a)}</p>`,"FAQ"));
+  /* every assessment question: why it's asked */
+  AS.sections.forEach(s=>s.qs.forEach(q=>q.why&&add("q-"+q.id,`Why does the assessment ask “${q.text}”`,[s.title],()=>`<p>${esc(q.why)}</p><p class="ask-sub">${esc(s.title)} section</p>`,"Assessment")));
+  /* every rule and source */
+  RULES.forEach(r=>add("rule-"+r.id,`What is ${r.short}?`,[r.title,r.cite,...(r.aliases||[])],()=>`<p><b>${esc(r.title)}</b> <span class="ask-sub">${esc(r.cite)}</span></p><p>${esc(r.says)}</p>${r.risk?`<p class="ask-risk">${esc(r.risk[1])}</p>`:""}<p>${rule(r.id)}</p>`,"Rules & Sources"));
+  /* every motion in the library */
+  MOTIONS.forEach((m,i)=>add("motion-"+i,`What is a ${m.n}?`,[m.n.replace(/^Motion (to|for) /,""),m.r],()=>`<p><b>${esc(m.n)}</b> <span class="ask-sub">${esc(m.r)}</span></p><p>${esc(m.p)}</p><p><b>When filed:</b> ${esc(m.t)}</p><p>${askLink("See it in the motion library",`data-ask-motion="${i}"`)} ${askLink("Start an assessment for this motion",`data-ask-assess="${i}"`)}</p>`,"Motions"));
+  /* index */
+  kb.forEach(e=>{e.t=new Map();const put=(w,v)=>e.t.set(w,Math.max(e.t.get(w)||0,v));askToks(e.q).forEach(w=>put(w,1));e.keys.forEach(k=>askToks(k).forEach(w=>put(w,1.2)));
+    e.phr=[e.q,...e.keys].map(k=>askToks(k).join(" ")).filter(p=>p.includes(" "))});
+  const df=new Map();kb.forEach(e=>e.t.forEach((_,w)=>df.set(w,(df.get(w)||0)+1)));
+  ASK_IDF=w=>Math.log(1+kb.length/((df.get(w)||0)+.5));ASK_VOCAB=[...df.keys()];ASK_KB=kb}
+/* score every entry: the share of the question's meaningful words it covers, weighted by rarity, plus a bonus for whole phrases */
+function askRank(text){
+  if(!ASK_KB)askBuildKB();
+  let toks=askToks(text);
+  toks=toks.map(w=>{if(ASK_VOCAB.includes(w)||w.length<4)return w;let best=null,bd=9;for(const v of ASK_VOCAB){const d=askLev(w,v);if(d<bd){bd=d;best=v}}return best&&best[0]===w[0]&&bd<=(w.length>=8?2:w.length>=5?1:0)?best:w});
+  toks=[...new Set(toks)];if(!toks.length)return [];
+  const total=toks.reduce((t,w)=>t+ASK_IDF(w),0),joined=" "+toks.join(" ")+" ";
+  return ASK_KB.map(e=>{let s=0;toks.forEach(w=>{const v=e.t.get(w);if(v)s+=v*ASK_IDF(w)});let sc=s/total;
+      if(e.phr.some(p=>joined.includes(" "+p+" ")))sc+=.35;return {e,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc)}
+/* find a library motion named in the text, e.g. "motion to compel", "summary judgment", "TRO" */
+function askMotionIn(low){let best=-1,len=0;MOTIONS.forEach((m,i)=>{const core=m.n.toLowerCase().replace(/^(renewed )?motion (to|for) /,"").replace(/ \/.*$/,"");
+  const al=[core,m.n.toLowerCase()];if(/restraining/.test(core))al.push("tro");if(/directed verdict/.test(core))al.push("jmol","judgment as a matter of law");
+  al.forEach(a=>{if(a&&low.includes(a)&&a.length>len){best=i;len=a.length}})});return best}
+function askMotionCard(i){const m=MOTIONS[i];return `<p>Opening <b>${esc(m.n)}</b> in the motion library. The card shows its rule (${esc(m.r)}), when it’s filed and the standard.</p><p>The deadline to oppose a motion is set by your court’s rules, such as Superior Court Rule 9A in Massachusetts or Local Rule 7.1 in the District of Massachusetts, and by any scheduling order in your case.</p><p>${askLink("Superior Court Rule 9A",'data-ask-rule="sup-9a"')} ${askLink("D. Mass. Local Rule 7.1",'data-ask-rule="dmass-7-1"')}</p>`}
+function askOpenMotion(i){openMotion(i,true,"From Ask Motion Advisor")}
+const ASK_POPULAR=["my-score","fix-first","calc","privacy","motions-help","citator"];
+function initAsk(){
+  const root=$("#ask");if(!root)return;
+  const btn=$("#ask-open"),panel=$("#ask-panel"),log=$("#ask-log"),form=$("#ask-form"),inp=$("#ask-in");
+  const byId=id=>{if(!ASK_KB)askBuildKB();return ASK_KB.find(e=>e.id===id)};
+  const add=(html,who)=>{const m=document.createElement("div");m.className="ask-msg "+who;m.innerHTML=html;log.appendChild(m);log.scrollTop=who==="bot"&&m.offsetHeight>log.clientHeight-40?m.offsetTop-log.offsetTop-8:log.scrollHeight;return m};
+  const chips=(ids,label)=>`${label?`<p class="ask-sub">${esc(label)}</p>`:""}<div class="ask-chips">${ids.map(byId).filter(Boolean).map(e=>`<button type="button" class="ask-chip" data-ask-pick="${e.id}">${esc(e.q.replace(/^Why does the assessment ask “(.*)”$/,"Why ask: $1"))}</button>`).join("")}</div>`;
+  const answer=(e,asked)=>{add(esc(asked||e.q),"me");add(e.a(),"bot")};
+  const welcome=()=>{log.innerHTML="";const has=!!loadLast();
+    add(`<p>Hi! Ask me anything about Motion Advisor: your result, the scoring, the rules behind it or how to use a tool.</p>${chips(has?ASK_POPULAR:ASK_POPULAR.filter(id=>id!=="my-score"&&id!=="fix-first").concat(["what-is","stops"]),"Popular questions")}`,"bot")};
+  const ASK_MGEN=new Set(["motion","help","learn","information","info","general","file","filing","type","kind","question","work"]);
+  const ask=text=>{const t=text.trim();if(!t)return;add(esc(t),"me");
+    /* a general question about motions: ask what they want before answering */
+    const low=t.toLowerCase(),tk=askToks(t);
+    if(/\b(which|what)\s+motion\b.*\b(file|filing|need|use|bring)\b|\bnot sure what to file\b/.test(low)){add(byId("which-motion").a(),"bot");return}
+    if(/^(what('?s| is)|define)\s+(an?\s+)?motion\??$/.test(low)){add(byId("what-motion").a(),"bot");return}
+    if(tk.includes("motion")&&tk.every(w=>ASK_MGEN.has(w))){add(byId("motions-help").a(),"bot");return}
+    /* "my" is a stop word for matching, so questions about the user's own result are recognised here */
+    if(/\b(respond|response|responding|oppose|opposition|deadline)\b/.test(low)&&/\bmotion|\bdismiss|\bcompel|\bstrike|\bsummary judgment|\bjmol|\bsuppress|\blimine|\binjunction|\btro\b|\bsanctions\b|\bprotective order|\bnew trial|\bvenue|\bamend/.test(low)){
+      const mi=askMotionIn(low);if(mi>=0){add(askMotionCard(mi),"bot");askOpenMotion(mi);return}
+      add(byId("respond-motion").a(),"bot");return}
+    if(/\bstill\s+use\b|\buse\s+ai\s+anyway\b/.test(low)){add(byId("still-use").a(),"bot");return}
+    if(/\b(change|edit|fix|update|review)\b.*\b(my\s+)?answers?\b/.test(low)){add(byId("change-answers").a(),"bot");return}
+    if(/\b(my|i\s+got|did\s+i\s+get|i\s+received)\b.*\b(score|result|verdict|risk|index|not recommended|use with limits|recommended)\b/.test(low)&&!/\bfix\b|\bfirst\b|\bimprove\b|\blower\b/.test(low)){add(byId("my-score").a(),"bot");return}
+    const r=askRank(t),top=r[0],second=r[1];
+    const sure=top&&(top.sc>=.9||(top.sc>=.55&&(!second||top.sc-second.sc>=.12)));
+    if(sure){add(top.e.a(),"bot");return}
+    const near=r.filter(x=>x.sc>=.18).slice(0,4).map(x=>x.e.id);
+    if(near.length)add(`<p>I’m not sure I understood. Did you mean one of these?</p>${chips(near)}<div class="ask-chips"><button type="button" class="ask-chip ghost" data-ask-none>None of these</button></div>`,"bot");
+    else add(`<p>I don’t have an answer for that. I can only answer from Motion Advisor’s own content. Here are some things I can help with:</p>${chips(["what-is","calc","privacy","motions-help","cite-tool","sources"])}<p>${askLink("Browse Rules & Sources",'data-ask-go="#rules"')} ${askLink("Read About",'data-ask-go="#about"')}</p>`,"bot")};
+  const open=o=>{panel.hidden=!o;btn.setAttribute("aria-expanded",o);root.classList.toggle("on",o);if(o){if(!log.children.length)welcome();setTimeout(()=>inp.focus(),30)}else btn.focus()};
+  btn.addEventListener("click",()=>open(panel.hidden));
+  $("#ask-close").addEventListener("click",()=>open(false));
+  $("#ask-reset").addEventListener("click",()=>{welcome();inp.focus()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden&&!document.querySelector(".ma-modal:not([hidden]),dialog[open]")){open(false)}});
+  form.addEventListener("submit",e=>{e.preventDefault();const v=inp.value;inp.value="";ask(v)});
+  log.addEventListener("click",e=>{
+    const p=e.target.closest("[data-ask-pick]");if(p){const en=byId(p.dataset.askPick);if(en){p.closest(".ask-msg").querySelectorAll("button").forEach(b=>b.disabled=true);answer(en)}return}
+    if(e.target.closest("[data-ask-none]")){e.target.closest(".ask-msg").querySelectorAll("button").forEach(b=>b.disabled=true);add("None of these","me");add(`<p>Try asking in other words, or pick a topic:</p>${chips(["what-is","calc","privacy","motions-help","cite-tool","sources"])}`,"bot");return}
+    const g=e.target.closest("[data-ask-go]");if(g){location.hash=g.dataset.askGo;if(matchMedia("(max-width:700px)").matches)open(false);return}
+    const r=e.target.closest("[data-ask-rule]");if(r){openRule(r.dataset.askRule);if(matchMedia("(max-width:700px)").matches)open(false);return}
+    const mc=e.target.closest("[data-ask-mcard]");if(mc){const i=+mc.dataset.askMcard;mc.closest(".ask-msg").querySelectorAll("button").forEach(b=>b.disabled=true);add(esc(MOTIONS[i].n),"me");add(askMotionCard(i),"bot");askOpenMotion(i);if(matchMedia("(max-width:700px)").matches)open(false);return}
+    const m=e.target.closest("[data-ask-motion]");if(m){openMotion(+m.dataset.askMotion,true,"From Ask Motion Advisor");if(matchMedia("(max-width:700px)").matches)open(false);return}
+    const a=e.target.closest("[data-ask-assess]");if(a){assessMotion(MOTIONS[+a.dataset.askAssess].n,a);open(false);return}
+    if(e.target.closest("[data-ask-review]")){const r=loadLast();
+      if(adv.step!==STEP_RESULT&&r){adv.answers={...r.answers};adv.at=r.at;adv.ack=true;adv.step=STEP_RESULT;renderAdvisor()}
+      location.hash="#advisor";if(matchMedia("(max-width:700px)").matches)open(false);
+      setTimeout(()=>{const b=$("#adv-edit");if(b){b.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});b.classList.add("ask-flash");b.focus({preventScroll:true});setTimeout(()=>b.classList.remove("ask-flash"),2600)}},120);return}
+    if(e.target.closest("[data-ask-library]")){location.hash="#motions";setTimeout(()=>{const s=$("#m-library")||$("#m-grid");if(s)s.scrollIntoView({block:"start"})},80);if(matchMedia("(max-width:700px)").matches)open(false);return}
+    if(e.target.closest("[data-ask-finder]")){location.hash="#motions";setTimeout(()=>{const s=$("#m-quiz-sec");if(s)s.scrollIntoView({block:"start"})},80);if(matchMedia("(max-width:700px)").matches)open(false);return}
+    if(e.target.closest("[data-start-assessment]"))open(false)});
+}
+renderAdvisor(); renderLastReport(); initStartAssessment(); initWarn(); initOR(); renderMethod(); initCites(); renderGame(); renderMotions(); initFinder(); renderAbout(); initAsk(); initSearch(); route(); initRuleLinks(); if(RESUMED!==null)setTimeout(()=>focusResumed(RESUMED),60);
 })();
 </script>
 </body></html>
